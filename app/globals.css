@@ -1,0 +1,905 @@
+@import "tailwindcss";
+
+:root {
+  --background: #edf5f1;
+  --foreground: #223936;
+  --jade: #18a88b;
+  --jade-deep: #0d7168;
+  --gold: #d9a74e;
+  --violet: #7653aa;
+  --cinnabar: #c95d46;
+  --porcelain: #fffaf0;
+  --ink: #172f37;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-serif-sc);
+  --font-serif: var(--font-serif-sc);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #eaf3f0;
+  color: var(--foreground);
+  font-family: var(--font-serif-sc), "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.realm-shell {
+  --accent: var(--jade);
+  --accent-soft: rgba(24, 168, 139, 0.18);
+  --accent-deep: var(--jade-deep);
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 248, 210, 0.72), transparent 26rem),
+    radial-gradient(circle at 16% 12%, rgba(98, 193, 171, 0.3), transparent 18rem),
+    radial-gradient(circle at 86% 20%, rgba(142, 105, 188, 0.28), transparent 18rem),
+    linear-gradient(180deg, #eef7f3 0%, #d9ebe8 42%, #f5eee1 100%);
+}
+
+.realm-shell.tone-cinnabar {
+  --accent: var(--cinnabar);
+  --accent-soft: rgba(201, 93, 70, 0.2);
+  --accent-deep: #954534;
+}
+
+.realm-shell.tone-violet {
+  --accent: var(--violet);
+  --accent-soft: rgba(118, 83, 170, 0.2);
+  --accent-deep: #50356f;
+}
+
+.realm-shell.tone-cloud {
+  --accent: #4d94b2;
+  --accent-soft: rgba(77, 148, 178, 0.18);
+  --accent-deep: #356c7f;
+}
+
+.ambient-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  transform: rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+  transform-style: preserve-3d;
+  transition: transform 240ms ease;
+}
+
+.ambient-sky::before {
+  position: absolute;
+  inset: -18% -10% auto;
+  height: 48%;
+  content: "";
+  background:
+    repeating-conic-gradient(from 20deg, rgba(215, 167, 78, 0.15) 0deg 7deg, transparent 7deg 18deg),
+    radial-gradient(circle, transparent 0 53%, rgba(215, 167, 78, 0.2) 54% 55%, transparent 56% 100%);
+  filter: blur(0.2px);
+  opacity: 0.8;
+  animation: starWheel 34s linear infinite;
+}
+
+.mountain {
+  position: absolute;
+  bottom: 10%;
+  width: 34vw;
+  height: 36vh;
+  background:
+    linear-gradient(135deg, transparent 0 44%, rgba(24, 70, 68, 0.48) 45% 55%, transparent 56%),
+    linear-gradient(45deg, transparent 0 44%, rgba(39, 93, 85, 0.36) 45% 58%, transparent 59%);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  opacity: 0.54;
+  filter: blur(0.2px);
+}
+
+.mountain-left {
+  left: -5vw;
+}
+
+.mountain-center {
+  left: 34vw;
+  bottom: 18%;
+  width: 28vw;
+  opacity: 0.42;
+}
+
+.mountain-right {
+  right: -8vw;
+}
+
+.cloud-bank {
+  position: absolute;
+  right: -14%;
+  bottom: -12%;
+  left: -14%;
+  height: 28%;
+  background:
+    radial-gradient(ellipse at 14% 40%, rgba(255, 255, 255, 0.9), transparent 24%),
+    radial-gradient(ellipse at 34% 35%, rgba(255, 255, 255, 0.86), transparent 25%),
+    radial-gradient(ellipse at 58% 42%, rgba(255, 255, 255, 0.78), transparent 25%),
+    radial-gradient(ellipse at 82% 30%, rgba(255, 255, 255, 0.88), transparent 25%),
+    linear-gradient(180deg, transparent, rgba(255, 250, 240, 0.86));
+  opacity: 0.78;
+  animation: cloudDrift 16s ease-in-out infinite alternate;
+}
+
+.cloud-back {
+  bottom: 5%;
+  height: 20%;
+  opacity: 0.38;
+  animation-duration: 22s;
+}
+
+.spirit-particle {
+  position: absolute;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #fff6c7;
+  box-shadow: 0 0 18px rgba(225, 174, 70, 0.85);
+  animation: particleFloat 7s ease-in-out infinite;
+}
+
+.entry-scene,
+.world-scene,
+.signals-section {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.entry-scene {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 0 34px;
+}
+
+.realm-nav {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 8px;
+  align-items: center;
+  padding: 7px;
+  border: 1px solid rgba(23, 47, 55, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.72);
+  box-shadow: 0 18px 52px rgba(23, 47, 55, 0.08);
+  backdrop-filter: blur(20px);
+}
+
+.realm-nav a {
+  min-width: 46px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #24423f;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.realm-nav a:hover,
+.realm-nav a:focus-visible {
+  color: var(--porcelain);
+  background: var(--accent-deep);
+  outline: none;
+}
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(340px, 1.12fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  min-width: 0;
+  padding: 26px 0 20px;
+}
+
+.hero-copy {
+  min-width: 0;
+  max-width: 570px;
+}
+
+.seal-text,
+.world-heading p,
+.signals-section > div:first-child p,
+.realm-card > p {
+  margin: 0 0 14px;
+  color: var(--accent-deep);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  max-width: 100%;
+  margin: 0;
+  color: #1c3539;
+  font-family: var(--font-display-sc), var(--font-serif-sc), serif;
+  font-size: clamp(72px, 12vw, 154px);
+  font-weight: 400;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+  text-shadow: 0 16px 48px rgba(12, 95, 84, 0.2);
+}
+
+.hero-lead {
+  max-width: 620px;
+  margin: 28px 0 0;
+  color: rgba(25, 55, 55, 0.76);
+  font-size: clamp(17px, 1.6vw, 22px);
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.primary-action,
+.secondary-action,
+.signal-list button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.primary-action {
+  padding: 0 24px;
+  color: #fffaf0;
+  background: linear-gradient(135deg, var(--accent-deep), var(--accent), #d9a74e);
+  box-shadow: 0 18px 36px rgba(13, 113, 104, 0.24);
+}
+
+.secondary-action {
+  padding: 0 22px;
+  color: var(--accent-deep);
+  background: rgba(255, 250, 240, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(23, 47, 55, 0.12);
+}
+
+.primary-action:hover,
+.secondary-action:hover,
+.signal-list button:hover,
+.star-node:hover {
+  transform: translateY(-2px);
+}
+
+.portal-stage {
+  position: relative;
+  display: grid;
+  min-height: clamp(360px, 54vw, 650px);
+  place-items: center;
+  perspective: 1200px;
+}
+
+.portal-shadow {
+  position: absolute;
+  bottom: 12%;
+  width: min(460px, 70%);
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(32, 90, 82, 0.24), transparent 70%);
+  filter: blur(3px);
+}
+
+.portal-ring {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: rotateX(12deg);
+}
+
+.ring-outer {
+  width: min(520px, 86%);
+  border: 4px double rgba(215, 167, 78, 0.76);
+  background:
+    conic-gradient(from 0deg, transparent, rgba(215, 167, 78, 0.34), transparent 16%, rgba(24, 168, 139, 0.28), transparent 36%),
+    radial-gradient(circle, transparent 0 57%, rgba(255, 250, 240, 0.65) 58% 60%, transparent 61%);
+  box-shadow:
+    0 0 60px rgba(215, 167, 78, 0.28),
+    inset 0 0 44px rgba(255, 250, 240, 0.9);
+  animation: rotatePortal 32s linear infinite;
+}
+
+.ring-middle {
+  width: min(410px, 68%);
+  border: 1px solid rgba(13, 113, 104, 0.38);
+  background:
+    repeating-conic-gradient(from 12deg, rgba(13, 113, 104, 0.45) 0deg 2deg, transparent 2deg 12deg),
+    radial-gradient(circle, rgba(255, 250, 240, 0.1), rgba(255, 250, 240, 0.58) 62%, transparent 64%);
+  animation: rotatePortal 24s linear infinite reverse;
+}
+
+.ring-inner {
+  width: min(280px, 48%);
+  border: 1px solid rgba(118, 83, 170, 0.42);
+  background:
+    radial-gradient(circle, rgba(255, 246, 199, 0.95), rgba(24, 168, 139, 0.26) 42%, transparent 66%),
+    conic-gradient(from 180deg, transparent, rgba(118, 83, 170, 0.25), transparent, rgba(215, 167, 78, 0.24), transparent);
+  filter: drop-shadow(0 0 32px rgba(255, 246, 199, 0.75));
+  animation: breathe 3.4s ease-in-out infinite;
+}
+
+.portal-core {
+  position: relative;
+  display: grid;
+  width: min(160px, 28%);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  color: #fffaf0;
+  background:
+    radial-gradient(circle at 35% 30%, #fff8ce, var(--accent) 34%, var(--accent-deep) 70%),
+    linear-gradient(135deg, var(--accent), var(--violet));
+  box-shadow:
+    0 0 38px rgba(255, 246, 199, 0.8),
+    0 18px 60px rgba(23, 47, 55, 0.22);
+}
+
+.core-mark {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display-sc), serif;
+  font-size: clamp(54px, 7vw, 92px);
+  line-height: 1;
+}
+
+.core-glow {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 199, 0.62), transparent 68%);
+  animation: breathe 1.8s ease-in-out infinite;
+}
+
+.charge-orbit {
+  position: absolute;
+  width: min(78px, 12%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6c7, var(--accent) 46%, transparent 70%);
+  box-shadow: 0 0 26px var(--accent-soft);
+}
+
+.orbit-one {
+  transform: translate(-210px, -110px);
+  animation: orbitOne 6s ease-in-out infinite;
+}
+
+.orbit-two {
+  transform: translate(210px, 30px);
+  animation: orbitTwo 7.2s ease-in-out infinite;
+}
+
+.orbit-three {
+  transform: translate(-20px, 210px);
+  animation: orbitThree 8s ease-in-out infinite;
+}
+
+.charge-panel {
+  width: min(620px, 100%);
+  padding: 16px;
+  border: 1px solid rgba(23, 47, 55, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 250, 240, 0.72);
+  box-shadow: 0 18px 60px rgba(23, 47, 55, 0.1);
+  backdrop-filter: blur(18px);
+}
+
+.charge-panel > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.charge-label {
+  color: rgba(23, 47, 55, 0.64);
+}
+
+.charge-panel strong {
+  color: var(--accent-deep);
+}
+
+.charge-track {
+  overflow: hidden;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(23, 47, 55, 0.1);
+}
+
+.charge-track span {
+  display: block;
+  width: var(--charge);
+  height: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, var(--accent-deep), var(--accent), #fff1a8),
+    repeating-linear-gradient(90deg, transparent 0 16px, rgba(255, 255, 255, 0.34) 16px 22px);
+  box-shadow: 0 0 20px var(--accent-soft);
+  transition: width 260ms ease;
+}
+
+.charge-panel p {
+  margin: 10px 0 0;
+  color: rgba(23, 47, 55, 0.62);
+  font-size: 14px;
+}
+
+.world-scene {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  gap: 34px;
+  padding: 64px 0 90px;
+  opacity: 0;
+  transform: translateY(42px);
+  transition:
+    opacity 650ms ease,
+    transform 650ms ease;
+}
+
+.is-entered .world-scene {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.world-heading {
+  display: grid;
+  grid-template-columns: 0.4fr minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 72px);
+  align-items: end;
+}
+
+.world-heading h2,
+.signals-section h2 {
+  margin: 0;
+  color: #17353b;
+  font-size: clamp(32px, 5vw, 66px);
+  font-weight: 900;
+  line-height: 1.14;
+}
+
+.world-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.72fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.star-map,
+.realm-card,
+.signals-section {
+  border: 1px solid rgba(23, 47, 55, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 250, 240, 0.68);
+  box-shadow: 0 22px 70px rgba(23, 47, 55, 0.1);
+  backdrop-filter: blur(22px);
+}
+
+.star-map {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(255, 246, 199, 0.48), transparent 28%),
+    radial-gradient(circle at 22% 24%, var(--accent-soft), transparent 20%),
+    linear-gradient(135deg, rgba(255, 250, 240, 0.78), rgba(221, 236, 234, 0.58));
+}
+
+.star-map::before {
+  position: absolute;
+  inset: 42px;
+  content: "";
+  border: 1px solid rgba(215, 167, 78, 0.34);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 58%, rgba(215, 167, 78, 0.16) 59% 60%, transparent 61%),
+    repeating-conic-gradient(from 16deg, transparent 0deg 18deg, rgba(13, 113, 104, 0.12) 18deg 19deg);
+  animation: rotatePortal 52s linear infinite;
+}
+
+.star-node {
+  position: absolute;
+  left: var(--node-x);
+  top: var(--node-y);
+  z-index: 2;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  place-items: center;
+  border: 1px solid rgba(215, 167, 78, 0.5);
+  border-radius: 50%;
+  color: #203a3c;
+  background:
+    radial-gradient(circle, rgba(255, 250, 240, 0.96), rgba(255, 246, 199, 0.56) 58%, var(--accent-soft)),
+    linear-gradient(135deg, rgba(255, 250, 240, 0.92), rgba(255, 250, 240, 0.54));
+  box-shadow:
+    0 0 0 9px rgba(255, 250, 240, 0.28),
+    0 18px 34px rgba(23, 47, 55, 0.1);
+  transform: translate(-50%, -50%);
+}
+
+.star-node span {
+  max-width: 70px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.star-node.active {
+  color: var(--porcelain);
+  background: radial-gradient(circle at 38% 30%, #fff6c7, var(--accent) 38%, var(--accent-deep));
+  box-shadow:
+    0 0 0 12px var(--accent-soft),
+    0 0 40px var(--accent-soft),
+    0 22px 44px rgba(23, 47, 55, 0.16);
+}
+
+.constellation-line {
+  position: absolute;
+  height: 1px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, transparent, rgba(215, 167, 78, 0.78), transparent);
+}
+
+.line-one {
+  top: 28%;
+  left: 20%;
+  width: 42%;
+  transform: rotate(23deg);
+}
+
+.line-two {
+  top: 58%;
+  left: 30%;
+  width: 50%;
+  transform: rotate(-18deg);
+}
+
+.line-three {
+  top: 42%;
+  left: 45%;
+  width: 32%;
+  transform: rotate(67deg);
+}
+
+.realm-card {
+  display: flex;
+  min-height: 520px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(24px, 4vw, 42px);
+}
+
+.realm-card h3 {
+  margin: 0;
+  color: #17353b;
+  font-family: var(--font-display-sc), var(--font-serif-sc), serif;
+  font-size: clamp(44px, 6vw, 82px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.realm-stat {
+  width: fit-content;
+  margin: 18px 0 28px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.realm-copy {
+  margin: 0;
+  color: rgba(23, 47, 55, 0.72);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.insight-strip {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(23, 47, 55, 0.12);
+}
+
+.insight-strip span {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(23, 47, 55, 0.5);
+  font-size: 13px;
+}
+
+.insight-strip strong {
+  color: #17353b;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.signals-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.72fr);
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 70px;
+  padding: clamp(24px, 5vw, 58px);
+}
+
+.signal-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.signal-list button {
+  min-width: 0;
+  padding: 0 18px;
+  color: #17353b;
+  background: rgba(255, 250, 240, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(23, 47, 55, 0.12);
+}
+
+.signal-list button:focus-visible,
+.primary-action:focus-visible,
+.secondary-action:focus-visible,
+.star-node:focus-visible {
+  outline: 3px solid rgba(217, 167, 78, 0.66);
+  outline-offset: 4px;
+}
+
+.is-loading .world-scene,
+.is-loading .signals-section {
+  pointer-events: none;
+}
+
+@keyframes rotatePortal {
+  to {
+    transform: rotateX(12deg) rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.76;
+  }
+
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes particleFloat {
+  0%,
+  100% {
+    opacity: 0.18;
+    translate: 0 0;
+  }
+
+  50% {
+    opacity: 0.92;
+    translate: 16px -34px;
+  }
+}
+
+@keyframes cloudDrift {
+  to {
+    transform: translateX(4%);
+  }
+}
+
+@keyframes starWheel {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitOne {
+  50% {
+    transform: translate(-150px, -170px) scale(1.14);
+  }
+}
+
+@keyframes orbitTwo {
+  50% {
+    transform: translate(170px, 110px) scale(0.9);
+  }
+}
+
+@keyframes orbitThree {
+  50% {
+    transform: translate(70px, 170px) scale(1.08);
+  }
+}
+
+@media (max-width: 900px) {
+  .entry-scene {
+    justify-content: flex-start;
+    padding-top: 18px;
+  }
+
+  .realm-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .realm-nav a {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+
+  .entry-grid,
+  .world-heading,
+  .world-grid,
+  .signals-section {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-grid {
+    gap: 10px;
+    padding-top: 34px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(58px, 18vw, 88px);
+  }
+
+  .portal-stage {
+    min-height: 390px;
+    margin-top: -18px;
+  }
+
+  .charge-panel {
+    margin-top: 6px;
+  }
+
+  .world-scene {
+    padding-top: 46px;
+  }
+
+  .star-map,
+  .realm-card {
+    min-height: 420px;
+  }
+
+  .signals-section {
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .entry-scene,
+  .world-scene,
+  .signals-section {
+    width: 100%;
+    max-width: 100vw;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .entry-grid,
+  .hero-copy,
+  .hero-lead,
+  .portal-stage,
+  .charge-panel,
+  .realm-nav {
+    width: 100%;
+    max-width: 366px;
+  }
+
+  .portal-stage {
+    overflow: hidden;
+  }
+
+  .seal-text,
+  .world-heading p,
+  .signals-section > div:first-child p,
+  .realm-card > p {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-lead {
+    font-size: 16px;
+    line-height: 1.72;
+    word-break: break-all;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(52px, 16vw, 66px);
+    line-height: 0.98;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .primary-action,
+  .secondary-action {
+    width: 100%;
+  }
+
+  .portal-stage {
+    min-height: 330px;
+  }
+
+  .charge-orbit {
+    width: 48px;
+  }
+
+  .orbit-one {
+    transform: translate(-118px, -78px);
+  }
+
+  .orbit-two {
+    transform: translate(120px, 28px);
+  }
+
+  .orbit-three {
+    transform: translate(0, 130px);
+  }
+
+  .star-node {
+    width: 78px;
+    height: 78px;
+  }
+
+  .star-node span {
+    max-width: 58px;
+    font-size: 13px;
+  }
+
+  .signal-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
