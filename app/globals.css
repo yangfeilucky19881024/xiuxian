@@ -237,7 +237,7 @@ button {
 .hero-copy h1 {
   max-width: 100%;
   margin: 0;
-  color: #1c3539;
+  color: #b13a31;
   font-family: var(--font-display-sc), var(--font-serif-sc), serif;
   font-size: clamp(72px, 12vw, 154px);
   font-weight: 400;
